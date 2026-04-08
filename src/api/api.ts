@@ -2,7 +2,7 @@ import axios, { AxiosInstance } from "axios";
 import { toast } from "react-toastify";
 // ---------------- BASE URL ----------------
 const BASE_URL =
-  import.meta.env.VITE_BASE_URL || "http://localhost:3000/api";
+  import.meta.env.VITE_BASE_URL || "https://miltronix-ecommerce-webiste-2.onrender.com/api";
 
 // ---------------- AXIOS INSTANCE ----------------
 const API: AxiosInstance = axios.create({
