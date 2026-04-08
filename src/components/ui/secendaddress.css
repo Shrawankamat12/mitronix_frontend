@@ -1,0 +1,448 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap');
+
+/* ─── Variables ─── */
+:root {
+  --banner:      #616D6B;
+  --banner-dark: #495654;   /* updated: matched to site hover #495654 */
+  --header-bg:   #D5D4D3;
+  --page-bg:     #D5D4D3;   /* updated: was #e4e3e1, matched to site bg */
+  --white:       #ffffff;
+  --text:        #2d2a2a;   /* updated: matched to site dark text */
+  --muted:       #6c757d;   /* updated: matched to site muted text */
+  --border:      #908a8a;   /* updated: matched to site border */
+  --discount:    #3d7a65;
+  --sage-light:  #dddddc;   /* updated: matched to site secondary bg */
+  --radius:      12px;      /* updated: matched to site card radius */
+  --radius-pill: 50px;
+}
+
+/* ─── Base ─── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ─── Animations ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.96) translateY(10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ─── Page ─── */
+.sa-page {
+  min-height: 100vh;
+  background: var(--page-bg);
+  font-family: 'Bricolage Grotesque', sans-serif;
+}
+
+.sa-main {
+  padding-top: 106px;
+  padding-bottom: 60px;
+}
+
+/* ─── Step Indicator ─── */
+.step-indicator {
+  background: var(--header-bg);
+  padding: 13px 0;
+}
+.step-indicator-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+}
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+}
+.step-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 2px solid var(--border); /* updated */
+  background: transparent;
+}
+.step-circle.active,
+.step-circle.done {
+  background: var(--banner);
+  border-color: var(--banner);
+}
+.step-circle-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  line-height: 1;
+}
+.step-circle.active .step-circle-num { color: var(--white); }
+.step-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.step-label.active,
+.step-label.done { font-weight: 700; color: var(--text); }
+.step-connector {
+  flex: 1;
+  height: 1.5px;
+  background: var(--border); /* updated */
+  margin: 0 14px;
+  border-radius: 2px;
+}
+.step-connector.done { background: var(--banner); }
+
+/* ─── Content wrapper ─── */
+.sa-wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 20px 0;
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 20px;
+  align-items: start;
+}
+
+/* ─── Section heading ─── */
+.sa-section-head {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+/* ─── Add Address Button row ─── */
+.sa-add-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 16px;
+}
+.sa-add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1.5px solid var(--banner);
+  color: var(--banner);
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.sa-add-btn:hover {
+  background: var(--banner);
+  color: var(--white);
+}
+
+/* ─── Address Card ─── */
+.sa-address-card {
+  background: rgb(255 255 255 / 24%); /* updated: frosted glass like site */
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s, transform 0.2s;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05); /* updated: matched site card shadow */
+  animation: fadeUp 0.3s ease both;
+  position: relative;
+}
+.sa-address-card:hover {
+  border-color: var(--banner);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* updated: matched site hover shadow */
+  transform: translateY(-4px); /* updated: matched site card hover */
+}
+.sa-address-card.selected {
+  border-color: var(--banner);
+  background: var(--sage-light); /* updated: #dddddc */
+  box-shadow: 0 2px 10px rgba(97,109,107,0.15);
+}
+
+.sa-address-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 6px;
+}
+.sa-address-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+.sa-default-badge {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--banner);
+  background: var(--sage-light);
+  border: 1px solid var(--banner);
+  border-radius: 20px;
+  padding: 2px 8px;
+  margin-left: 8px;
+  letter-spacing: 0.4px;
+}
+.sa-selected-check {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--banner);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.sa-address-text {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ─── Empty address ─── */
+.sa-empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ─── Summary Card (RIGHT) ─── */
+.sa-summary-card {
+  background: rgb(255 255 255 / 24%); /* updated: frosted glass */
+  border-radius: var(--radius);
+  padding: 18px;
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  position: sticky;
+  top: 160px;
+}
+.sa-summary-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+}
+.sa-price-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.sa-price-label { color: var(--muted); }
+.sa-price-val   { font-weight: 700; }
+.sa-price-val.green { color: var(--discount); }
+.sa-price-val.bold  { font-weight: 800; }
+.sa-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 12px 0;
+}
+.sa-total-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--banner); /* updated: matched to site price color */
+  margin-bottom: 16px;
+}
+
+/* ─── Proceed Button ─── */
+.sa-proceed-btn {
+  width: 100%;
+  padding: 13px 0;
+  background: var(--banner);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  transition: background 0.2s;
+}
+.sa-proceed-btn:hover:not(:disabled) { background: var(--banner-dark); }
+.sa-proceed-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.sa-secure-text {
+  text-align: center;
+  font-size: 11px;
+  color: var(--border); /* updated: matched to muted border tone */
+  margin-top: 10px;
+}
+.sa-savings-badge {
+  background: var(--sage-light); /* updated: #dddddc */
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-top: 10px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--discount);
+  font-weight: 700;
+}
+
+/* ─── Loading ─── */
+.sa-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 0;
+}
+.sa-spinner {
+  width: 32px; height: 32px;
+  border: 3px solid var(--banner);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* ─── MODAL ─── */
+.sa-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(3px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.sa-modal {
+  background: #D5D4D3; /* updated: matched to site modal bg (.custom-modal) */
+  border-radius: 12px;
+  border: 1px solid var(--border); /* updated: matched to site modal border */
+  padding: 28px 28px 24px;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  animation: modalIn 0.25s ease both;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+.sa-modal-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--banner); /* updated: matched to site .custom-modal .modal-title */
+  margin-bottom: 20px;
+}
+.sa-modal-close {
+  position: absolute;
+  top: 16px; right: 16px;
+  background: var(--sage-light); /* updated: #dddddc */
+  border: none;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  font-size: 14px;
+  color: var(--muted);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s, color 0.15s;
+}
+.sa-modal-close:hover {
+  background: var(--border);
+  color: var(--text);
+}
+
+/* ─── Form ─── */
+.sa-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sa-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.sa-input {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-pill); /* updated: matched to site pill inputs */
+  padding: 10px 16px;               /* updated: matched to site input padding */
+  font-size: 13px;
+  color: var(--text);
+  font-family: 'Bricolage Grotesque', sans-serif;
+  background: var(--white);         /* updated: matched to site form-control bg */
+  outline: none;
+  transition: border-color 0.15s;
+}
+.sa-input:focus { border-color: var(--banner); }
+.sa-input::placeholder { color: var(--muted); }
+
+.sa-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text);
+  cursor: pointer;
+  margin: 4px 0;
+}
+.sa-checkbox-label input[type="checkbox"] {
+  width: 16px; height: 16px;
+  accent-color: var(--banner);
+  cursor: pointer;
+}
+
+.sa-save-btn {
+  width: 100%;
+  padding: 12px 0;
+  background: var(--banner);
+  color: var(--white);
+  border: none;
+  border-radius: 9px; /* updated: matched to site .custom-btn / .save-btn */
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  transition: background 0.2s;
+  margin-top: 6px;
+}
+.sa-save-btn:hover:not(:disabled) { background: var(--banner-dark); }
+.sa-save-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+  .sa-wrap {
+    grid-template-columns: 1fr;
+  }
+  .sa-summary-card {
+    position: static;
+  }
+  .sa-form-row {
+    grid-template-columns: 1fr;
+  }
+  .step-label {
+    display: none;
+  }
+  .step-label.active {
+    display: inline;
+  }
+}
